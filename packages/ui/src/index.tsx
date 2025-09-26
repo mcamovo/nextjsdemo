@@ -8,3 +8,5 @@ export * from './progressive-blur';
 export * from './liquid-glass';
 export * from './verticle-bars';
 export * from './animated-tooltip';
+export * from './sample-component';
+export * from './timeline-animation';

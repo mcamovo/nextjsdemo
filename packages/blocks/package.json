@@ -20,7 +20,8 @@
   "dependencies": {
     "@repo/ui": "workspace:*",
     "lucide-react": "^0.400.0",
-    "motion": "^12.5.0"
+    "motion": "^12.5.0",
+    "vaul": "^1.0.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

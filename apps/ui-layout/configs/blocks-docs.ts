@@ -1,15 +1,17 @@
 import { Faq1Exp } from './../../../packages/blocks/src/faq-section/FAQ-1/Faq1Exp';
 import preview from '@/assets/preview/Preview';
-import {
+import * as HeroSection from '@repo/blocks';
+
+const {
   StreamLineHero,
   NuetralHero,
   WorkflowAutomation,
   FlowSync,
   AgencyHero,
   AgencyNeutral,
-  OrganizationHero,
+  OrganizationHeroTest,
   TeamIntegration,
-} from '@repo/blocks';
+} = HeroSection;
 
 import {
   FaqImage1,
@@ -55,9 +57,9 @@ export const blocksDesign = [
         des: 'A modern hero section with call-to-action and image.',
         imgSrc: OrganizationHeroImg,
         tags: ['hero', 'modern', 'cta', 'organization'],
-        componentSrc: OrganizationHero,
+        componentSrc: OrganizationHeroTest,
         filePath: [
-          'packages/blocks/src/hero-section/organization.tsx',
+          'packages/blocks/src/hero-section/organization-hero.tsx',
           'packages/ui/src/progressive-blur.tsx',
         ],
       },
