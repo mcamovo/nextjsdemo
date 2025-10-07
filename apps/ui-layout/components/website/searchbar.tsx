@@ -11,11 +11,11 @@ import {
   SunIcon,
 } from 'lucide-react';
 import { Command } from 'cmdk';
-import { Dialog, DialogContent } from '@/components/website/ui/dialog';
 import { ScrollArea } from '@/components/website/ui//scroll-area';
 import { cn } from '@/lib/utils';
 import { basePath } from './sidebar';
 import { DocsNavigationCategories } from '@/configs/docs';
+import { motion, AnimatePresence } from 'motion/react';
 
 export type SearchItem = {
   href: string;
@@ -89,9 +89,29 @@ export function SearchDialog({
         )}
       </button>
 
-      <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className='w-[90%] rounded-md border p-0 lg:w-[500px] pb-2 max-w-2xl  xl:w-full dark:bg-neutral-950 bg-white'>
-          <Command className='[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-14 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5'>
+      <AnimatePresence>
+        {searchOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/50 z-40"
+              onClick={() => setSearchOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              transition={{ 
+                type: "spring", 
+                damping: 25,
+                stiffness: 300
+              }}
+              className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] rounded-md border p-0 lg:w-[500px] pb-2 max-w-2xl xl:w-full dark:bg-neutral-950 bg-white z-50"
+            >
+              <Command className='[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-14 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5'>
             <Command.Input
               placeholder='Type a command or search...'
               className='w-full rounded-tl-lg rounded-tr-lg border-b px-4  outline-none dark:bg-neutral-950'
@@ -198,8 +218,10 @@ export function SearchDialog({
               </ScrollArea>
             </Command.List>
           </Command>
-        </DialogContent>
-      </Dialog>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }
