@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox vs Grid 布局对比</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .example {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .example-title {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* 一维布局 - 使用 Flexbox */
+        .flex-container {
+            display: flex;
+            background-color: #ecf0f1;
+            padding: 1rem;
+        }
+
+        .flex-item {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem;
+            margin: 0.5rem;
+            border-radius: 3px;
+            flex: 1;
+        }
+
+        /* 一维垂直布局 */
+        .flex-column-container {
+            display: flex;
+            flex-direction: column;
+            background-color: #ecf0f1;
+            padding: 1rem;
+        }
+
+        .flex-column-item {
+            background-color: #9b59b6;
+            color: white;
+            padding: 1rem;
+            margin: 0.5rem;
+            border-radius: 3px;
+        }
+
+        /* 二维布局 - 使用 Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 100px);
+            gap: 10px;
+            background-color: #ecf0f1;
+            padding: 1rem;
+        }
+
+        .grid-item {
+            background-color: #e74c3c;
+            color: white;
+            padding: 1rem;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .grid-item:nth-child(1) {
+            grid-column: 1 / span 2;
+            background-color: #e67e22;
+        }
+
+        .grid-item:nth-child(3),.grid-item:nth-child(4) {
+            grid-row: 1 / span 2;
+            background-color: #f39c12;
+        }
+
+        /* 头部布局 - Flexbox 实现 */
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+        }
+
+        .logo-flex {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-flex {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-flex li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-flex a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* 头部布局 - Grid 实现 */
+        .header-grid {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            align-items: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        .logo-grid {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-grid {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .nav-grid li {
+            margin: 0 0.75rem;
+        }
+
+        .nav-grid a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* 内容区域 - Flexbox 实现 */
+        .content-flex {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .main-content-flex {
+            flex: 2;
+            background-color: #ecf0f1;
+            padding: 1.5rem;
+        }
+
+        .sidebar-flex {
+            flex: 1;
+            background-color: #bdc3c7;
+            padding: 1.5rem;
+        }
+
+        /* 内容区域 - Grid 实现 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .main-content-grid {
+            background-color: #ecf0f1;
+            padding: 1.5rem;
+        }
+
+        .sidebar-grid {
+            background-color: #bdc3c7;
+            padding: 1.5rem;
+        }
+
+        /* 响应式设计 */
+        @media screen and (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .content-flex, .content-grid {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+
+            .header-flex {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-flex {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-flex li {
+                margin: 0.25rem 0.75rem;
+            }
+
+            .header-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+
+            .nav-grid {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flexbox vs Grid 布局对比</h1>
+        <p>本页面展示了在不同场景下 Flexbox 和 Grid 布局的使用方式和效果对比。</p>
+
+        <!-- 一维布局示例 -->
+        <div class="example">
+            <h2 class="example-title">一维布局示例 - 水平排列</h2>
+            <p>使用 Flexbox 实现，适用于简单的一行元素排列：</p>
+            <div class="flex-container">
+                <div class="flex-item">项目 1</div>
+                <div class="flex-item">项目 2</div>
+                <div class="flex-item">项目 3</div>
+            </div>
+        </div>
+
+        <div class="example">
+            <h2 class="example-title">一维布局示例 - 垂直排列</h2>
+            <p>使用 Flexbox 实现，适用于简单的垂直元素排列：</p>
+            <div class="flex-column-container">
+                <div class="flex-column-item">项目 1</div>
+                <div class="flex-column-item">项目 2</div>
+                <div class="flex-column-item">项目 3</div>
+            </div>
+        </div>
+
+        <!-- 二维布局示例 -->
+        <div class="example">
+            <h2 class="example-title">二维布局示例</h2>
+            <p>使用 Grid 实现，适用于复杂的二维布局，可以同时控制行和列：</p>
+            <div class="grid-container">
+                <div class="grid-item">1 (跨2列)</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3 (跨2行)</div>
+                <div class="grid-item">4<br>ddd</div>
+                <div class="grid-item">5</div>
+                 <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+            </div>
+        </div>
+
+        <!-- 头部布局对比 -->
+        <div class="example">
+            <h2 class="example-title">头部布局对比 - Flexbox 版本</h2>
+            <p>使用 Flexbox 实现的头部，适合简单的两端对齐布局：</p>
+            <header class="header-flex">
+                <div class="logo-flex">我的网站</div>
+                <ul class="nav-flex">
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#">产品</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">联系</a></li>
+                </ul>
+            </header>
+        </div>
+
+        <div class="example">
+            <h2 class="example-title">头部布局对比 - Grid 版本</h2>
+            <p>使用 Grid 实现的头部，可以更精确地控制元素位置：</p>
+            <header class="header-grid">
+                <div class="logo-grid">我的网站</div>
+                <ul class="nav-grid">
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#">产品</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">联系</a></li>
+                </ul>
+                <div>登录</div>
+            </header>
+        </div>
+
+        <!-- 内容区域对比 -->
+        <div class="example">
+            <h2 class="example-title">主要内容区域对比 - Flexbox 版本</h2>
+            <p>使用 Flexbox 实现主内容和侧边栏布局：</p>
+            <div class="content-flex">
+                <section class="main-content-flex">
+                    <h3>主要内容</h3>
+                    <p>这是主要内容区域，占据了2/3的宽度。</p>
+                </section>
+                <aside class="sidebar-flex">
+                    <h3>侧边栏</h3>
+                    <p>这是侧边栏，占据了1/3的宽度。</p>
+                </aside>
+            </div>
+        </div>
+
+        <div class="example">
+            <h2 class="example-title">主要内容区域对比 - Grid 版本</h2>
+            <p>使用 Grid 实现主内容和侧边栏布局：</p>
+            <div class="content-grid">
+                <section class="main-content-grid">
+                    <h3>主要内容</h3>
+                    <p>这是主要内容区域，占据了2/3的宽度。</p>
+                </section>
+                <aside class="sidebar-grid">
+                    <h3>侧边栏</h3>
+                    <p>这是侧边栏，占据了1/3的宽度。</p>
+                </aside>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

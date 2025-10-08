@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式页面布局</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 通用样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: #333;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .content {
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .sidebar {
+            background-color: #e4e4e4;
+            padding: 20px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                margin-top: 10px;
+                flex-direction: column;
+            }
+
+            .nav-links li {
+                margin: 5px 0;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 平板适配 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .card-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* PC端适配 */
+        @media (min-width: 1025px) {
+            .container {
+                padding: 0 40px;
+            }
+
+            .card-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <div class="logo">我的网站</div>
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">服务</a></li>
+                <li><a href="#">联系</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <main class="content">
+                <h1>主要内容区域</h1>
+                <p>这是页面的主要内容区域。在不同的设备上，布局会有所不同：</p>
+                <ul>
+                    <li>在PC端，这里会显示主要内容和侧边栏并排</li>
+                    <li>在平板设备上，卡片将以两列显示</li>
+                    <li>在手机上，所有内容将垂直堆叠显示</li>
+                </ul>
+
+                <div class="card-container">
+                    <div class="card">
+                        <h3>卡片标题 1</h3>
+                        <p>这是一个卡片内容示例。在不同设备上会以不同数量的列显示。</p>
+                    </div>
+                    <div class="card">
+                        <h3>卡片标题 2</h3>
+                        <p>这是一个卡片内容示例。在不同设备上会以不同数量的列显示。</p>
+                    </div>
+                    <div class="card">
+                        <h3>卡片标题 3</h3>
+                        <p>这是一个卡片内容示例。在不同设备上会以不同数量的列显示。</p>
+                    </div>
+                    <div class="card">
+                        <h3>卡片标题 4</h3>
+                        <p>这是一个卡片内容示例。在不同设备上会以不同数量的列显示。</p>
+                    </div>
+                    <div class="card">
+                        <h3>卡片标题 5</h3>
+                        <p>这是一个卡片内容示例。在不同设备上会以不同数量的列显示。</p>
+                    </div>
+                    <div class="card">
+                        <h3>卡片标题 6</h3>
+                        <p>这是一个卡片内容示例。在不同设备上会以不同数量的列显示。</p>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="sidebar">
+                <h2>侧边栏</h2>
+                <p>这是侧边栏内容。在移动端会显示在主要内容下方。</p>
+                <ul>
+                    <li>链接 1</li>
+                    <li>链接 2</li>
+                    <li>链接 3</li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 我的网站. 保留所有权利.</p>
+        </div>
+    </footer>
+</body>
+</html>
